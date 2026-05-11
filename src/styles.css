@@ -1,0 +1,213 @@
+/*
+ * Editorial Sport Magazine — Gonzalo Piovi
+ * Paleta editorial Cruz Azul
+ */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/fraunces/v32/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/anton/v25/1Ptgg87LROyAm0K08i4gS7lu.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_nVMrMxCp50ojIa1ZL7.woff2") format("woff2");
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Editorial palette */
+  --paper:     oklch(0.96 0.01 85);
+  --bone:      oklch(0.93 0.012 85);
+  --ink:       oklch(0.13 0.005 250);
+  --club:      oklch(0.38 0.16 265);
+  --club-deep: oklch(0.25 0.14 265);
+  --flame:     oklch(0.62 0.21 27);
+  --newsprint: oklch(0.62 0.005 250);
+
+  /* Opacity variants */
+  --paper-5:  oklch(0.96 0.01 85 / 0.05);
+  --paper-10: oklch(0.96 0.01 85 / 0.10);
+  --paper-15: oklch(0.96 0.01 85 / 0.15);
+  --paper-20: oklch(0.96 0.01 85 / 0.20);
+  --paper-30: oklch(0.96 0.01 85 / 0.30);
+  --paper-40: oklch(0.96 0.01 85 / 0.40);
+  --paper-50: oklch(0.96 0.01 85 / 0.50);
+  --paper-60: oklch(0.96 0.01 85 / 0.60);
+  --paper-65: oklch(0.96 0.01 85 / 0.65);
+  --paper-70: oklch(0.96 0.01 85 / 0.70);
+  --paper-75: oklch(0.96 0.01 85 / 0.75);
+  --paper-80: oklch(0.96 0.01 85 / 0.80);
+
+  --ink-10: oklch(0.13 0.005 250 / 0.10);
+  --ink-15: oklch(0.13 0.005 250 / 0.15);
+  --ink-20: oklch(0.13 0.005 250 / 0.20);
+  --ink-60: oklch(0.13 0.005 250 / 0.60);
+  --ink-70: oklch(0.13 0.005 250 / 0.70);
+  --ink-75: oklch(0.13 0.005 250 / 0.75);
+  --ink-95: oklch(0.13 0.005 250 / 0.95);
+
+  --flame-40: oklch(0.62 0.21 27 / 0.40);
+  --flame-90: oklch(0.62 0.21 27 / 0.90);
+
+  --club-50: oklch(0.38 0.16 265 / 0.50);
+
+  /* Semantic */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --border: oklch(0.13 0.005 250 / 0.12);
+
+  /* Fonts */
+  --font-display:    "Fraunces", "Times New Roman", serif;
+  --font-condensed:  "Anton", "Impact", sans-serif;
+  --font-body:       "Inter", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background-color: var(--club);
+  color: var(--paper);
+}
+
+/* ── Font utilities ── */
+.font-display   { font-family: var(--font-display); }
+.font-condensed { font-family: var(--font-condensed); letter-spacing: 0.01em; }
+.font-body      { font-family: var(--font-body); }
+
+/* ── Vertical text ── */
+.vert-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* ── Grain overlay ── */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* ── Marquee ── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Mix blend difference ── */
+.mix-blend-diff {
+  mix-blend-mode: difference;
+}
+
+/* ── Object fit utilities ── */
+.obj-contain { object-fit: contain; }
+.obj-cover   { object-fit: cover; }
+.obj-bottom  { object-position: bottom; }
+
+/* ── Stat card group hover ── */
+.stat-card {
+  transition: background 0.3s ease;
+}
+.stat-card:hover {
+  background: var(--club) !important;
+}
+.stat-card .flame-line {
+  height: 1px;
+  width: 3rem;
+  background: var(--flame);
+  transition: width 0.5s ease;
+}
+.stat-card:hover .flame-line {
+  width: 100%;
+}
+
+/* ── Trophy card group hover ── */
+.trophy-card .trophy-year {
+  color: var(--paper-15);
+  transition: color 0.3s ease;
+}
+.trophy-card:hover .trophy-year {
+  color: var(--flame-40);
+}
+.trophy-card .trophy-line {
+  height: 1px;
+  width: 2rem;
+  background: var(--flame);
+  transition: width 0.3s ease;
+}
+.trophy-card:hover .trophy-line {
+  width: 4rem;
+}
+
+/* ── Press card arrow hover ── */
+.press-arrow {
+  transition: transform 0.2s ease;
+}
+.press-card:hover .press-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ── Gallery image hover ── */
+.gallery-img {
+  transition: transform 0.7s ease;
+}
+.gallery-img:hover {
+  transform: scale(1.05);
+}
+
+/* ── Video card hover ── */
+.video-poster {
+  transition: opacity 0.5s ease;
+  opacity: 0.9;
+}
+.video-card:hover .video-poster {
+  opacity: 0;
+}
+.video-preview {
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+.video-card:hover .video-preview {
+  opacity: 1;
+}
